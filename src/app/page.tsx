@@ -220,7 +220,7 @@ export default function HomePage() {
               <AdBanner placement="renfort-section" />
             </div>
           </div>
-                          <div id="liste-professionnels" className="scroll-mt-20">
+                    <div id="liste-professionnels" className="scroll-mt-20">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-xl font-black text-slate-900">Professionnels</h2>
               <span className="rounded-full bg-blue-900 px-3 py-1 text-xs font-bold text-white">{filtered.length} résultat(s)</span>
@@ -263,14 +263,14 @@ export default function HomePage() {
 
                       {person.description && <p className="mt-3 text-sm leading-relaxed text-slate-700">{person.description}</p>}
 
-                      <div className="mt-4 grid grid-cols-3 gap-2">
-                        <a href={`tel:${person.phone}`} className="flex items-center justify-center rounded-xl bg-blue-900 px-3 py-2.5 text-center text-xs font-bold text-white hover:bg-blue-800 sm:text-sm">
+                      <div className="mt-4 grid grid-cols-[1fr_1fr_1fr_auto] gap-2">
+                        <a href={`tel:${person.phone}`} className="flex items-center justify-center rounded-xl bg-blue-900 px-2.5 py-2.5 text-center text-xs font-bold text-white hover:bg-blue-800 sm:text-sm">
                           📞 Appeler
                         </a>
                         <button
                           type="button"
                           onClick={() => setRevealedPhones((prev) => ({ ...prev, [person.id]: !prev[person.id] }))}
-                          className="flex items-center justify-center rounded-xl border border-amber-400 bg-amber-100 px-3 py-2.5 text-center text-xs font-extrabold text-amber-950 hover:bg-amber-200 sm:text-sm"
+                          className="flex items-center justify-center rounded-xl border border-amber-400 bg-amber-100 px-2.5 py-2.5 text-center text-xs font-extrabold text-amber-950 hover:bg-amber-200 sm:text-sm"
                         >
                           {revealedPhones[person.id] ? person.phone : "📱 Numéro"}
                         </button>
@@ -278,10 +278,28 @@ export default function HomePage() {
                           href={`https://wa.me{cleanPhone}?text=${encodeURIComponent(msg)}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-center rounded-xl bg-emerald-600 px-3 py-2.5 text-center text-xs font-bold text-white hover:bg-emerald-700 sm:text-sm"
+                          className="flex items-center justify-center rounded-xl bg-emerald-600 px-2.5 py-2.5 text-center text-xs font-bold text-white hover:bg-emerald-700 sm:text-sm"
                         >
                           💬 WhatsApp
                         </a>
+                        <button
+                          type="button"
+                          aria-label={`Partager le profil de ${person.name}`}
+                          title="Partager cette fiche"
+                          onClick={() => {
+                            const shareText = `${person.name} (${person.trade}) à ${person.city || person.neighborhood} - Tél: ${person.phone} via TechniFaso`;
+                            const shareUrl = window.location.origin;
+                            if (navigator.share) {
+                              navigator.share({ title: `${person.name} - TechniFaso`, text: shareText, url: shareUrl }).catch(() => {});
+                            } else {
+                              navigator.clipboard?.writeText(`${shareText} (${shareUrl})`);
+                              alert("Fiche du technicien copiée ! Vous pouvez la coller pour la partager.");
+                            }
+                          }}
+                          className="flex items-center justify-center rounded-xl border border-blue-300 bg-blue-50 px-3 py-2.5 text-sm font-black text-blue-900 hover:bg-blue-100"
+                        >
+                          🔗
+                        </button>
                       </div>
                     </article>
                   );
@@ -331,4 +349,4 @@ export default function HomePage() {
       </div>
     </main>
   );
-                      }
+                              }
