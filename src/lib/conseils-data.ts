@@ -94,54 +94,6 @@ const SPECIFIC_GUIDES: Record<string, Omit<ConseilMetier, "slug" | "trade" | "ca
       "Batteries Lithium LiFePO4 ou Gel à décharge profonde",
     ],
   },
-  "Bobineur moteur": {
-    readTime: "4 min",
-    summary: "Diagnostic des pannes de moteurs électriques, pompes et alternateurs, et bonnes pratiques de rebobinage.",
-    urgences: [
-      "Arrêtez immédiatement un moteur qui grogne sans tourner ou qui dégage une odeur de vernis brûlé.",
-      "Vérifiez que l'arbre tourne librement à la main (hors tension) avant de suspecter un défaut électrique.",
-      "Contrôlez le condensateur de démarrage sur les moteurs monophasés qui peinent à se lancer.",
-    ],
-    erreursAEviter: [
-      "Laisser tourner un moteur dont les roulements sifflent ou vibrent anormalement.",
-      "Remplacer le fil émaillé par une section plus fine lors d'une réparation.",
-      "Négliger l'étuvage et l'imprégnation au vernis isolant après rebobinage.",
-    ],
-    entretienPrevention: [
-      "Nettoyez les ailettes de refroidissement et le capot de ventilation du moteur.",
-      "Graissez ou remplacez les roulements selon les heures de fonctionnement.",
-      "Protégez chaque moteur par un disjoncteur magnétothermique réglé à son intensité nominale.",
-    ],
-    materielConseille: [
-      "Fil de cuivre émaillé classe H (haute température 180 °C)",
-      "Mégohmmètre pour mesurer la résistance d'isolement",
-      "Roulements étanches haute vitesse adaptés",
-    ],
-  },
-  "Technicien groupe électrogène": {
-    readTime: "4 min",
-    summary: "Assurer un démarrage fiable et éviter les pannes moteur ou d'alternateur sur les groupes électrogènes.",
-    urgences: [
-      "En cas de baisse brutale de pression d'huile ou de surchauffe, coupez immédiatement le groupe.",
-      "Ne faites jamais le plein de carburant lorsque le moteur est chaud ou en marche.",
-      "Si le groupe tourne mais ne délivre plus de courant, vérifiez le disjoncteur de sortie et le régulateur AVR.",
-    ],
-    erreursAEviter: [
-      "Brancher le groupe directement sur une prise murale sans inverseur de source (risque mortel de retour de courant).",
-      "Laisser le groupe tourner à vide pendant de longues heures (encrassement des injecteurs).",
-      "Utiliser du carburant stocké dans des bidons sales ou contenant de l'eau.",
-    ],
-    entretienPrevention: [
-      "Vidangez l'huile moteur et remplacez le filtre à huile toutes les 100 à 250 heures d'utilisation.",
-      "Soufflez ou changez le filtre à air très régulièrement en période poussiéreuse.",
-      "Faites tourner le groupe en charge pendant 15 minutes chaque semaine s'il sert uniquement en secours.",
-    ],
-    materielConseille: [
-      "Inverseur de source manuel ou automatique (ATS)",
-      "Huile moteur adaptée (15W40 diesel ou essence selon modèle)",
-      "Préfiltre décanteur d'eau pour gasoil",
-    ],
-  },
   "Plombier sanitaire": {
     readTime: "4 min",
     summary: "Gérer une fuite d'eau urgente, entretenir ses canalisations et éviter les problèmes de pression.",
@@ -180,3 +132,57 @@ const SPECIFIC_GUIDES: Record<string, Omit<ConseilMetier, "slug" | "trade" | "ca
       "Laver les filtres à l'eau bouillante ou les remettre en place encore mouillés.",
     ],
     entretienPrevention: [
+      "Nettoyez les filtres de l'unité intérieure toutes les 2 à 3 semaines à l'eau tiède savonneuse.",
+      "Faites réaliser un nettoyage complet haute pression (échangeurs et bac à condensats) tous les 6 mois.",
+      "Dégagez l'espace autour de l'unité extérieure pour favoriser la dissipation de chaleur.",
+    ],
+    materielConseille: [
+      "Climatiseur Inverter adapté au volume de la pièce (9000, 12000 ou 18000 BTU)",
+      "Support mural anti-vibrations pour l'unité extérieure",
+      "Disjoncteur courbe D ou C dédié au tableau électrique",
+    ],
+  },
+};
+
+function buildDefaultGuide(trade: string): Omit<ConseilMetier, "slug" | "trade" | "category"> {
+  return {
+    readTime: "3 min",
+    summary: `Conseils essentiels de préparation, sécurité et entretien pour vos travaux et dépannages avec un ${trade.toLowerCase()} au Burkina Faso.`,
+    urgences: [
+      `Mettez la zone en sécurité et éloignez les enfants avant toute manipulation liée à l'activité de ${trade.toLowerCase()}.`,
+      "Prenez des photos claires du problème ou de la pièce défectueuse pour faciliter le diagnostic à distance.",
+      "Coupez l'alimentation (eau, électricité ou carburant) si l'équipement présente un risque immédiat.",
+    ],
+    erreursAEviter: [
+      "Tenter un bricolage provisoire avec des matériaux inadaptés qui risquent d'aggraver la panne.",
+      "Accepter une intervention importante sans demander un devis clair détaillant la main-d'œuvre et les pièces.",
+      "Négliger les équipements de protection (gants, lunettes, chaussures fermées) lors de la préparation du chantier.",
+    ],
+    entretienPrevention: [
+      "Planifiez un contrôle préventif régulier plutôt que d'attendre la panne complète en urgence.",
+      "Protégez vos installations contre la poussière de l'harmattan, l'humidité et les fortes chaleurs.",
+      "Conservez les références des pièces remplacées et les coordonnées de votre professionnel TechniFaso.",
+    ],
+    materielConseille: [
+      "Pièces et matériaux certifiés adaptés aux normes et au climat local",
+      "Outillage professionnel calibré pour un travail propre et durable",
+      "Équipements de protection individuelle (EPI) sur chantier",
+    ],
+  };
+}
+
+export const ALL_CONSEILS: ConseilMetier[] = TRADE_CATEGORIES.flatMap((group) =>
+  group.trades.map((trade) => {
+    const content = SPECIFIC_GUIDES[trade] ?? buildDefaultGuide(trade);
+    return {
+      slug: slugifyTrade(trade),
+      trade,
+      category: group.category,
+      ...content,
+    };
+  })
+);
+
+export function getConseilBySlug(slug: string): ConseilMetier | undefined {
+  return ALL_CONSEILS.find((item) => item.slug === slug);
+}
