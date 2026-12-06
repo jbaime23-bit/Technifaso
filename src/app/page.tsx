@@ -17,7 +17,6 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
   const [revealedPhones, setRevealedPhones] = useState<Record<string, boolean>>({});
 
-  // État pour le coin "Besoin de renfort sur un chantier"
   const [renfortOpen, setRenfortOpen] = useState(false);
   const [renfortTrade, setRenfortTrade] = useState("");
   const [renfortCity, setRenfortCity] = useState("Ouagadougou");
@@ -63,7 +62,6 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-[#EEF2F7] pb-14 text-slate-900">
-      {/* Barre supérieure Bleu Royal */}
       <header className="sticky top-0 z-30 border-b border-blue-800 bg-blue-900 text-white shadow-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
           <Link href="/" className="text-xl font-black tracking-tight text-white">
@@ -86,7 +84,6 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Bannière Hero Bleu Royal Vif */}
       <section className="bg-gradient-to-b from-blue-900 via-blue-800 to-blue-700 px-4 pb-16 pt-8 text-white">
         <div className="mx-auto max-w-7xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-blue-950/60 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-300">
@@ -106,7 +103,6 @@ export default function HomePage() {
 
       <div className="mx-auto -mt-10 grid max-w-7xl gap-6 px-4 xl:grid-cols-[minmax(0,1fr)_300px]">
         <section className="space-y-6">
-          {/* Carte de recherche flottante */}
           <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-lg">
             <div className="grid gap-3 sm:grid-cols-3">
               <input
@@ -182,7 +178,6 @@ export default function HomePage() {
 
           <BanniereQuincaillerie />
 
-          {/* Coin Besoin de renfort sur un chantier + Publicité Google AdSense */}
           <div className="overflow-hidden rounded-2xl border-2 border-amber-500 bg-white shadow-md">
             <div className="bg-gradient-to-r from-amber-500 to-amber-400 px-4 py-3 text-slate-950">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -223,3 +218,7 @@ export default function HomePage() {
                       Métier recherché en renfort
                     </label>
                     <select
+                      required
+                      value={renfortTrade}
+                      onChange={(e) => setRenfortTrade(e.target.value)}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold"
