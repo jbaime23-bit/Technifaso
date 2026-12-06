@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import BanniereQuincaillerie from "@/components/BanniereQuincaillerie";
 import AdBanner from "@/components/AdBanner";
 import { useEffect, useMemo, useState } from "react";
 import type { Technician } from "@/lib/types";
@@ -50,8 +49,8 @@ export default function HomePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#EEF2F7] pb-14 text-slate-900">
-      <header className="sticky top-0 z-30 border-b border-blue-800 bg-blue-900 text-white shadow-md">
+    <main className="min-h-screen w-full overflow-x-hidden bg-[#EEF2F7] pb-14 text-slate-900">
+      <header className="sticky top-0 z-30 w-full border-b border-blue-800 bg-blue-900 text-white shadow-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
           <Link href="/" className="text-xl font-black tracking-tight text-white">
             Techni<span className="text-amber-400">Faso</span>
@@ -67,7 +66,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="bg-gradient-to-b from-blue-900 via-blue-800 to-blue-700 px-4 pb-16 pt-8 text-white">
+      <section className="w-full bg-gradient-to-b from-blue-900 via-blue-800 to-blue-700 px-4 pb-16 pt-8 text-white">
         <div className="mx-auto max-w-7xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-blue-950/60 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-300">
             <span>🇧🇫</span>
@@ -81,7 +80,7 @@ export default function HomePage() {
           </p>
         </div>
       </section>
-      <div className="mx-auto -mt-10 grid max-w-7xl gap-6 px-4 xl:grid-cols-[minmax(0,1fr)_300px]">
+            <div className="mx-auto -mt-10 grid max-w-7xl gap-6 px-4 xl:grid-cols-[minmax(0,1fr)_300px]">
         <section className="space-y-6">
           <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-lg">
             <div className="grid gap-3 sm:grid-cols-3">
@@ -89,13 +88,13 @@ export default function HomePage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Ex. panne courant, fuite d'eau, clim..."
-                className="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none"
               />
               <select
                 aria-label="Filtrer par métier"
                 value={trade}
                 onChange={(e) => setTrade(e.target.value)}
-                className="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none"
               >
                 <option value="">Tous les métiers</option>
                 {TRADE_CATEGORIES.map((group) => (
@@ -110,7 +109,7 @@ export default function HomePage() {
                 aria-label="Filtrer par ville"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none"
               >
                 <option value="">Toutes les villes / quartiers</option>
                 {CITIES.map((c) => (
@@ -141,7 +140,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <BanniereQuincaillerie />
+          <AdBanner placement="filters-top" />
 
           <div className="overflow-hidden rounded-2xl border-2 border-amber-500 bg-white shadow-md">
             <div className="bg-gradient-to-r from-amber-500 to-amber-400 px-4 py-3 text-slate-950">
@@ -152,7 +151,7 @@ export default function HomePage() {
                     Trouvez rapidement un collègue disponible pour terminer votre travail.
                   </p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => setRenfortOpen((prev) => !prev)}
@@ -221,7 +220,7 @@ export default function HomePage() {
               <AdBanner placement="renfort-section" />
             </div>
           </div>
-                    <div id="liste-professionnels" className="scroll-mt-20">
+                          <div id="liste-professionnels" className="scroll-mt-20">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-xl font-black text-slate-900">Professionnels</h2>
               <span className="rounded-full bg-blue-900 px-3 py-1 text-xs font-bold text-white">{filtered.length} résultat(s)</span>
@@ -332,4 +331,4 @@ export default function HomePage() {
       </div>
     </main>
   );
-}
+                      }
